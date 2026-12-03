@@ -2,51 +2,99 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Follow Me - Social Media</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow Me - Login</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f0f2f5}
-.header{background:#fff;padding:15px;text-align:center;box-shadow:0 1px 5px #ccc;position:sticky;top:0;z-index:10}
-.header h1{color:#1877f2;font-size:24px}
-.post-box{background:#fff;margin:10px;padding:15px;border-radius:10px}
-.post-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:20px;outline:none}
-.post-box button{background:#1877f2;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold}
-.post{background:#fff;margin:10px;padding:15px;border-radius:10px}
-.post .user{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;background:#1877f2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.post img{width:100%;border-radius:10px;margin-top:10px}
-.actions{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #eee;padding-top:10px}
-.actions button{border:none;background:none;font-size:15px;cursor:pointer}
-.actions button.liked{color:#1877f2;font-weight:bold}
+body{background:#eef2f7;font-family:Arial;margin:0;padding:10px}
+h1{color:#1877f2;text-align:center;margin:5px} p{text-align:center;margin:0}
+.box{background:white;border-radius:15px;padding:15px;margin:12px 0}
+input{width:95%;padding:12px;border-radius:20px;border:1px solid #ccc;margin-top:10px;font-size:16px}
+button{background:#1877f2;color:white;border:none;padding:12px 15px;border-radius:20px;margin-top:10px;width:100%;font-size:16px}
+button.green{background:#42b72a}
+img,video{width:100%;border-radius:10px;margin-top:8px}
+.like{margin-top:8px} .like span{margin-right:15px}
+.comment-box{background:#f0f2f5;padding:8px;border-radius:10px;margin-top:5px;font-size:14px}
+.small{font-size:13px;color:gray}
 </style>
 </head>
 <body>
-<div class="header"><h1>Follow Me</h1><p>Social Media App</p></div>
 
-<div class="post-box">
-<input id="postText" placeholder="Me kake tunani, Hensley?">
-<button onclick="addPost()">Post</button>
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<h1 style="font-size:40px;margin-top:40px">Follow Me</h1>
+<p>Shiga da Phone Number da Password</p>
+<div class="box">
+<input id="phone" placeholder="Phone Number - misali 08012345678" type="tel">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="login()">Shiga / Login</button>
+<button class="green" onclick="signup()">Yi Sabon Account / Sign Up</button>
+<p class="small" id="msg"></p>
+<p class="small">Idan baka da account, saka number da password, ka danna Sign Up. Sai ka shiga.</p>
+</div>
 </div>
 
+<!-- APP PAGE -->
+<div id="appPage" style="display:none">
+<h1>Follow Me</h1><p id="welcome"></p>
+<button onclick="logout()" style="background:#ff3b30;width:auto;padding:6px 12px;font-size:13px">Fita / Logout</button>
+<div class="box">
+<input id="postInput" placeholder="Me kake tunani?"><br>
+<input id="videoInput" placeholder="Saka link din Video..."><br>
+<button onclick="addPost()">Post</button>
+</div>
 <div id="feed"></div>
+</div>
 
 <script>
+let users = JSON.parse(localStorage.getItem("fm_users")||"{}");
+let currentUser = localStorage.getItem("fm_current")||"";
+
+function signup(){
+let ph=document.getElementById("phone").value.trim();
+let pw=document.getElementById("pass").value.trim();
+if(!ph||!pw){document.getElementById("msg").innerHTML="Da fari saka Phone Number da Password!";return;}
+if(users[ph]){document.getElementById("msg").innerHTML="Wannan number yana da account! Ka danna Login.";return;}
+users[ph]=pw; localStorage.setItem("fm_users",JSON.stringify(users));
+document.getElementById("msg").innerHTML="An yi account! Yanzu ka danna Login.";
+}
+function login(){
+let ph=document.getElementById("phone").value.trim();
+let pw=document.getElementById("pass").value.trim();
+if(users[ph] && users[ph]==pw){
+localStorage.setItem("fm_current",ph);
+showApp(ph);
+}else{
+document.getElementById("msg").innerHTML="Phone Number ko Password ba daidai ba! Idan baka da account, danna Sign Up.";
+}
+}
+function logout(){localStorage.removeItem("fm_current");document.getElementById("appPage").style.display="none";document.getElementById("loginPage").style.display="block";}
+function showApp(ph){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("appPage").style.display="block";
+document.getElementById("welcome").innerHTML="Barka da zuwa! Number: "+ph;
+show();
+}
+if(currentUser && users[currentUser]){showApp(currentUser);}
+
 let posts=[
-{name:"Hensley Nitiminchi",text:"Barka da zuwa Follow Me! Wannan shine app dina na farko. Ku bi ni! 🔥",likes:12,img:"https://picsum.photos/600/300?1"},
-{name:"Adaeze O.",text:"Wannan app din yayi kyau sosai! Na ji dadi.",likes:8,img:"https://picsum.photos/600/300?2"},
-{name:"Chinedu K.",text:"Follow Me shine gaba! Kowa ya shigo.",likes:25,img:"https://picsum.photos/600/300?3"}
+{name:"Hensley Nitiminchi",text:"Kalli video dina na farko a Follow Me! 🔥🎥",video:"https://www.w3schools.com/html/mov_bbb.mp4",likes:12,comments:[]},
+{name:"Hensley Nitiminchi",text:"Barka da zuwa Follow Me!",img:"https://picsum.photos/500/300?1",likes:12,comments:[]},
+{name:"Adaeze O.",text:"Wannan app din yayi kyau sosai!",img:"https://picsum.photos/500/300?2",likes:8,comments:[]}
 ];
 function show(){
-let f=document.getElementById("feed");f.innerHTML="";
+let h="";
 posts.forEach((p,i)=>{
-f.innerHTML+=`<div class="post"><div class="user"><div class="avatar">${p.name[0]}</div><b>${p.name}</b></div><p style="margin:10px 0">${p.text}</p><img src="${p.img}"><div class="actions"><button onclick="like(${i},this)">👍 Like (<span>${p.likes}</span>)</button><button>💬 Comment</button><button>↗️ Share</button></div></div>`;
+let media="";
+if(p.video){media=`<video src="${p.video}" controls></video>`;}
+if(p.img){media=`<img src="${p.img}">`;}
+h+=`<div class="box"><b>${p.name}</b><p style="text-align:left">${p.text}</p>${media}<div class="like"><span onclick="like(${i})">👍 Like (${p.likes})</span><span onclick="showComment(${i})">💬 Comment (${p.comments.length})</span><span>↗️ Share</span></div><div id="c${i}" style="display:none"><input id="ci${i}" placeholder="Rubuta comment..."><button onclick="doComment(${i})">Send</button></div><div id="list${i}">`+p.comments.map(c=>`<div class="comment-box"><b>You:</b> ${c}</div>`).join("")+`</div></div>`;
 });
+document.getElementById("feed").innerHTML=h;
 }
-function like(i,btn){posts[i].likes++;btn.classList.add("liked");show();}
-function addPost(){let t=document.getElementById("postText").value;if(!t)return;posts.unshift({name:"Hensley Nitiminchi",text:t,likes:0,img:"https://picsum.photos/600/300?"+Math.random()});document.getElementById("postText").value="";show();}
-show();
+function like(i){posts[i].likes++;show();}
+function showComment(i){let d=document.getElementById("c"+i);d.style.display=d.style.display=="none"?"block":"none";}
+function doComment(i){let v=document.getElementById("ci"+i).value;if(v){posts[i].comments.push(v);show();}}
+function addPost(){let v=document.getElementById("postInput").value;let vid=document.getElementById("videoInput").value;if(v||vid){posts.unshift({name:"Kai - "+currentUser,text:v,video:vid||"",img:vid?"":"https://picsum.photos/500/300?"+Math.random(),likes:0,comments:[]});show();document.getElementById("postInput").value="";document.getElementById("videoInput").value="";}}
 </script>
 </body>
 </html>
