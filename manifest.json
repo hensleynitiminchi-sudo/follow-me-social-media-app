@@ -1,15 +1,1 @@
-{
-  "name": "Follow Me",
-  "short_name": "Follow Me",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1877f2",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/1946/1946429.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
-}
+
