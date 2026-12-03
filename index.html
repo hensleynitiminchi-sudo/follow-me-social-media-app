@@ -1,52 +1,52 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Follow Me Social App</title>
+<title>Follow Me - Social Media</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-}
-header {
-  background: #1877f2;
-  padding: 22px;
-  font-size: 25px;
-  font-weight: bold;
-}
-main {
-  padding: 25px;
-}
-input {
-  padding: 14px;
-  width: 85%;
-  margin: 10px;
-  border-radius: 8px;
-  border: none;
-}
-button {
-  padding: 13px 25px;
-  background: #1877f2;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f2f5}
+.header{background:#fff;padding:15px;text-align:center;box-shadow:0 1px 5px #ccc;position:sticky;top:0;z-index:10}
+.header h1{color:#1877f2;font-size:24px}
+.post-box{background:#fff;margin:10px;padding:15px;border-radius:10px}
+.post-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:20px;outline:none}
+.post-box button{background:#1877f2;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold}
+.post{background:#fff;margin:10px;padding:15px;border-radius:10px}
+.post .user{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;background:#1877f2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.post img{width:100%;border-radius:10px;margin-top:10px}
+.actions{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #eee;padding-top:10px}
+.actions button{border:none;background:none;font-size:15px;cursor:pointer}
+.actions button.liked{color:#1877f2;font-weight:bold}
 </style>
 </head>
 <body>
-<header>Follow Me</header>
-<main>
-<h2>Welcome to Follow Me</h2>
-<p>Connect with friends around the world.</p>
-<input type="text" placeholder="Your username">
-<input type="email" placeholder="Your email">
-<button onclick="alert('Welcome to Follow Me!')">Get Started</button>
-</main>
+<div class="header"><h1>Follow Me</h1><p>Social Media App</p></div>
+
+<div class="post-box">
+<input id="postText" placeholder="Me kake tunani, Hensley?">
+<button onclick="addPost()">Post</button>
+</div>
+
+<div id="feed"></div>
+
+<script>
+let posts=[
+{name:"Hensley Nitiminchi",text:"Barka da zuwa Follow Me! Wannan shine app dina na farko. Ku bi ni! 🔥",likes:12,img:"https://picsum.photos/600/300?1"},
+{name:"Adaeze O.",text:"Wannan app din yayi kyau sosai! Na ji dadi.",likes:8,img:"https://picsum.photos/600/300?2"},
+{name:"Chinedu K.",text:"Follow Me shine gaba! Kowa ya shigo.",likes:25,img:"https://picsum.photos/600/300?3"}
+];
+function show(){
+let f=document.getElementById("feed");f.innerHTML="";
+posts.forEach((p,i)=>{
+f.innerHTML+=`<div class="post"><div class="user"><div class="avatar">${p.name[0]}</div><b>${p.name}</b></div><p style="margin:10px 0">${p.text}</p><img src="${p.img}"><div class="actions"><button onclick="like(${i},this)">👍 Like (<span>${p.likes}</span>)</button><button>💬 Comment</button><button>↗️ Share</button></div></div>`;
+});
+}
+function like(i,btn){posts[i].likes++;btn.classList.add("liked");show();}
+function addPost(){let t=document.getElementById("postText").value;if(!t)return;posts.unshift({name:"Hensley Nitiminchi",text:t,likes:0,img:"https://picsum.photos/600/300?"+Math.random()});document.getElementById("postText").value="";show();}
+show();
+</script>
 </body>
 </html>
